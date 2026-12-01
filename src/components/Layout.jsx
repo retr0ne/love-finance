@@ -42,8 +42,8 @@ export default function Layout({
   return (
     <div className="min-h-dvh text-[var(--text-primary)] transition-colors duration-300">
       {/* Capa de Navegación Superior Flotante respetando Safe Area (Notch / Dynamic Island) */}
-      <div className="sticky top-[max(0.75rem,env(safe-area-inset-top))] z-40 px-3 pt-[env(safe-area-inset-top)] sm:px-5">
-        <header className="liquid-glass-floating mx-auto flex w-full max-w-4xl items-center justify-between gap-2 rounded-full px-3 py-2 sm:px-4 sm:py-2.5">
+      <div className="header-safe-scrim pointer-events-none sticky top-0 z-40 px-3 pb-2 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] sm:px-5">
+        <header className="liquid-glass-floating pointer-events-auto mx-auto flex w-full max-w-4xl items-center justify-between gap-2 rounded-full px-3 py-2 sm:px-4 sm:py-2.5">
           {/* Marca / Logo */}
           <div className="flex min-w-0 items-center gap-2.5 pl-0.5">
             <img
@@ -52,7 +52,7 @@ export default function Layout({
               className="h-8 w-8 shrink-0 rounded-full border border-[var(--glass-border)] object-cover shadow-subtle"
             />
             <span className="truncate text-sm font-semibold tracking-tight text-[var(--text-primary)]">
-              Lista del Hogar
+              Love & Finance
             </span>
           </div>
 
@@ -73,21 +73,19 @@ export default function Layout({
                     key={nav.id}
                     type="button"
                     onClick={() => onNavigate(nav.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 active:scale-[0.97] ${
-                      isActive
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 active:scale-[0.97] ${isActive
                         ? 'bg-[var(--accent-primary)] text-[var(--accent-on-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]'
                         : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                    }`}
+                      }`}
                   >
                     <Icon className="h-3.5 w-3.5" strokeWidth={1.9} />
                     <span>{nav.label}</span>
                     {showBadge && (
                       <span
-                        className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${
-                          isActive
+                        className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${isActive
                             ? 'bg-black/20 text-[var(--accent-on-primary)]'
                             : 'bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                        }`}
+                          }`}
                       >
                         {pendingPaymentsCount}
                       </span>
@@ -169,7 +167,7 @@ export default function Layout({
       </div>
 
       {/* Capa de Contenido Principal con Safe Area inferior */}
-      <main className="mx-auto w-full max-w-md px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-5 sm:max-w-lg sm:px-6 md:pb-10">
+      <main className="mx-auto w-full max-w-md px-4 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] pt-3 sm:max-w-lg sm:px-6 sm:pt-4 md:pb-10">
         {children}
       </main>
 
@@ -191,17 +189,15 @@ export default function Layout({
                   key={nav.id}
                   type="button"
                   onClick={() => onNavigate(nav.id)}
-                  className={`relative flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 transition-all duration-200 active:scale-[0.96] ${
-                    isActive
+                  className={`relative flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 transition-all duration-200 active:scale-[0.96] ${isActive
                       ? 'bg-[var(--accent-soft)] text-[var(--accent-text)] shadow-[inset_0_1px_0_var(--glass-highlight)] ring-1 ring-[var(--accent-primary)]/25'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
+                    }`}
                 >
                   <div className="relative flex items-center justify-center">
                     <Icon
-                      className={`h-4 w-4 ${
-                        isActive ? 'text-[var(--accent-primary)]' : ''
-                      }`}
+                      className={`h-4 w-4 ${isActive ? 'text-[var(--accent-primary)]' : ''
+                        }`}
                       strokeWidth={isActive ? 2.1 : 1.8}
                     />
                     {showBadge && (
