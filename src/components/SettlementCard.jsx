@@ -426,7 +426,6 @@ export default function SettlementCard({
                   id="settle-note"
                   type="text"
                   maxLength={80}
-                  placeholder="Ej. Transferencia Nequi / Bancolombia"
                   value={settleNote}
                   onChange={(e) => setSettleNote(e.target.value)}
                   disabled={savingSettle}
@@ -524,7 +523,6 @@ export default function SettlementCard({
                   id="manual-expense-desc"
                   type="text"
                   maxLength={90}
-                  placeholder="Ej. Domicilio supermercado, Farmacia..."
                   value={manualDescription}
                   onChange={(e) => {
                     setManualDescription(e.target.value);
@@ -556,7 +554,6 @@ export default function SettlementCard({
                   inputMode="numeric"
                   min="1"
                   step="1"
-                  placeholder="Ej. 85000"
                   value={manualAmount}
                   onChange={(e) => {
                     setManualAmount(e.target.value);

@@ -719,6 +719,13 @@ function AuthenticatedView() {
             onMonthChange: setClosingMonth,
             onNotify: showToast,
           }}
+          wrappedSources={{
+            items,
+            categories,
+            movements,
+            paymentLogs,
+            scheduledPayments,
+          }}
           loading={budgetLoading || itemsLoading}
           onBack={() => setActiveView('list')}
           onAddFunds={() => setIsAddFundsOpen(true)}

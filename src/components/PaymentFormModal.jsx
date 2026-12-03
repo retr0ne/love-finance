@@ -209,7 +209,6 @@ export default function PaymentFormModal({
               id="payment-title"
               type="text"
               maxLength={100}
-              placeholder="Ej. Arriendo, Factura de luz, Internet..."
               value={title}
               onChange={(e) => {
                 setTitle(e.target.value);
@@ -264,7 +263,6 @@ export default function PaymentFormModal({
                 inputMode="numeric"
                 min="1"
                 step="1"
-                placeholder="Ej. 180000"
                 value={amount}
                 onChange={(e) => {
                   setAmount(e.target.value);

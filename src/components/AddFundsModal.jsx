@@ -118,7 +118,6 @@ export default function AddFundsModal({ isOpen, onClose, onSave }) {
               inputMode="numeric"
               min="1"
               step="1"
-              placeholder="Ej. 150000"
               value={amount}
               onChange={(e) => {
                 setAmount(e.target.value);
@@ -141,7 +140,6 @@ export default function AddFundsModal({ isOpen, onClose, onSave }) {
               id="funds-note"
               type="text"
               maxLength={100}
-              placeholder="Ej. Aporte quincena"
               value={note}
               onChange={(e) => setNote(e.target.value)}
               disabled={submitting}

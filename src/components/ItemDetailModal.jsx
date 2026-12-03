@@ -822,7 +822,6 @@ export default function ItemDetailModal({
                       id="link-store"
                       type="text"
                       maxLength={60}
-                      placeholder="Ej. Homecenter"
                       value={storeName}
                       onChange={(e) => setStoreName(e.target.value)}
                       autoFocus
@@ -851,7 +850,6 @@ export default function ItemDetailModal({
                       inputMode="numeric"
                       min="0"
                       step="1"
-                      placeholder="Ej. 329900"
                       value={price}
                       onChange={(e) => setPrice(e.target.value)}
                       disabled={savingLink}
@@ -870,7 +868,6 @@ export default function ItemDetailModal({
                   <input
                     id="link-url"
                     type="url"
-                    placeholder="https://..."
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
                     disabled={savingLink}

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowLeft,
   BarChart3,
@@ -5,6 +6,7 @@ import {
   Plus,
   ShoppingBag,
   SlidersHorizontal,
+  Sparkles,
   Users,
   Wallet,
 } from 'lucide-react';
@@ -12,6 +14,7 @@ import { calculateSplitShare } from '../hooks/useHouseholdSettings';
 import { formatCurrency } from '../utils/formatters';
 import MonthlyClosingCard from './MonthlyClosingCard';
 import SettlementCard from './SettlementCard';
+import WrappedModal from './WrappedModal';
 
 export default function StatsSection({
   stats,
@@ -19,6 +22,7 @@ export default function StatsSection({
   splitSharedAmount,
   settlementProps,
   closingProps,
+  wrappedSources,
   loading = false,
   onBack,
   onAddFunds,
@@ -26,6 +30,7 @@ export default function StatsSection({
   onRequestPayInstallment,
   onOpenSplitSettings,
 }) {
+  const [isWrappedOpen, setIsWrappedOpen] = useState(false);
   const { contributions, globalProgress, categoryStats, creditStats } = stats;
   const clampedExecutionBar = Math.min(100, Math.max(0, contributions.executionPercent));
   const dylanAgreedPct = settings?.dylan_percentage ?? 50;
@@ -53,16 +58,31 @@ export default function StatsSection({
           </div>
         </div>
 
-        {onBack && (
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
-            onClick={onBack}
-            className="btn-secondary hidden shrink-0 px-3 py-1.5 text-xs sm:inline-flex"
+            onClick={() => setIsWrappedOpen(true)}
+            style={{
+              background:
+                'linear-gradient(135deg, #DC2626 0%, #E07A5F 60%, #F59E0B 100%)',
+            }}
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:brightness-105 active:scale-[0.97]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.8} />
-            Compras
+            <Sparkles className="h-3.5 w-3.5 text-amber-100" strokeWidth={2} />
+            <span>Wrapped</span>
           </button>
-        )}
+
+          {onBack && (
+            <button
+              type="button"
+              onClick={onBack}
+              className="btn-secondary hidden shrink-0 px-3 py-1.5 text-xs sm:inline-flex"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.8} />
+              Compras
+            </button>
+          )}
+        </div>
       </div>
 
       {loading ? (
@@ -550,17 +570,30 @@ export default function StatsSection({
             </ul>
           </section>
 
-          {/* Bloque 5 — Cierre Mensual y Exportación (Excel CSV + PDF) */}
+          {/* Bloque 5 — Cierre Mensual, Hogar Wrapped y Exportación (.csv) */}
           {closingProps && (
             <MonthlyClosingCard
               reportData={closingProps.reportData}
               selectedMonth={closingProps.selectedMonth}
               onMonthChange={closingProps.onMonthChange}
+              onOpenWrapped={() => setIsWrappedOpen(true)}
               onNotify={closingProps.onNotify}
             />
           )}
         </>
       )}
+
+      <WrappedModal
+        isOpen={isWrappedOpen}
+        onClose={() => setIsWrappedOpen(false)}
+        initialMonth={closingProps?.selectedMonth}
+        items={wrappedSources?.items}
+        categories={wrappedSources?.categories}
+        movements={wrappedSources?.movements}
+        paymentLogs={wrappedSources?.paymentLogs}
+        scheduledPayments={wrappedSources?.scheduledPayments}
+        onNotify={closingProps?.onNotify}
+      />
     </div>
   );
 }

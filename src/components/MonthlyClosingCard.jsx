@@ -1,24 +1,21 @@
-import { useState } from 'react';
 import {
   CalendarCheck2,
   ChevronLeft,
   ChevronRight,
-  FileDown,
   FileSpreadsheet,
-  Loader2,
+  Sparkles,
 } from 'lucide-react';
 import { shiftMonthPeriod } from '../hooks/useMonthlyReport';
 import { formatCurrency } from '../utils/formatters';
-import { exportMonthlyCSV, exportMonthlyPDF } from '../utils/reportExporter';
+import { exportMonthlyCSV } from '../utils/reportExporter';
 
 export default function MonthlyClosingCard({
   reportData,
   selectedMonth,
   onMonthChange,
+  onOpenWrapped,
   onNotify,
 }) {
-  const [exportingPdf, setExportingPdf] = useState(false);
-
   if (!reportData) return null;
 
   const { monthLabel, income, payments, purchases, netMonthBalance } =
@@ -31,18 +28,6 @@ export default function MonthlyClosingCard({
       onNotify?.(`Excel CSV descargado (${reportData.period})`);
     } catch {
       onNotify?.('No se pudo generar el archivo CSV', 'info');
-    }
-  }
-
-  async function handleDownloadPdf() {
-    setExportingPdf(true);
-    try {
-      await exportMonthlyPDF(reportData, monthLabel);
-      onNotify?.(`Reporte PDF descargado (${reportData.period})`);
-    } catch {
-      onNotify?.('No se pudo generar el archivo PDF', 'info');
-    } finally {
-      setExportingPdf(false);
     }
   }
 
@@ -143,37 +128,33 @@ export default function MonthlyClosingCard({
         </div>
       </div>
 
-      {/* Botones de exportación CSV y PDF */}
-      <div className="grid grid-cols-2 gap-2 pt-0.5">
+      {/* Botones: Resumen Wrapped interactivo + Respaldo Excel (.csv) */}
+      <div className="grid grid-cols-1 gap-2 pt-0.5 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={onOpenWrapped}
+          style={{
+            background:
+              'linear-gradient(135deg, #DC2626 0%, #E07A5F 58%, #F59E0B 100%)',
+            boxShadow:
+              'inset 0 1px 0 rgba(255,255,255,0.38), 0 10px 24px -6px rgba(220, 38, 38, 0.45)',
+          }}
+          className="inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-bold text-white transition-all duration-200 hover:brightness-105 active:scale-[0.97]"
+        >
+          <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-100" strokeWidth={2.1} />
+          <span className="truncate">✨ Ver Resumen Wrapped</span>
+        </button>
+
         <button
           type="button"
           onClick={handleDownloadCsv}
-          className="liquid-glass-pill inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--text-primary)]"
+          className="liquid-glass-pill inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)]"
         >
           <FileSpreadsheet
             className="h-3.5 w-3.5 shrink-0 text-[var(--income-text)]"
             strokeWidth={1.9}
           />
           <span className="truncate">Exportar Excel (.csv)</span>
-        </button>
-
-        <button
-          type="button"
-          disabled={exportingPdf}
-          onClick={handleDownloadPdf}
-          className="liquid-glass-pill inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--accent-text)] disabled:opacity-55"
-        >
-          {exportingPdf ? (
-            <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
-          ) : (
-            <FileDown
-              className="h-3.5 w-3.5 shrink-0 text-[var(--accent-primary)]"
-              strokeWidth={1.9}
-            />
-          )}
-          <span className="truncate">
-            {exportingPdf ? 'Generando...' : 'Descargar PDF'}
-          </span>
         </button>
       </div>
     </section>

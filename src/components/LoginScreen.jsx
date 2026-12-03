@@ -236,7 +236,6 @@ export default function LoginScreen() {
                       setPassword(e.target.value);
                       if (errorMessage) setErrorMessage('');
                     }}
-                    placeholder="••••••••"
                     autoFocus
                     autoComplete="current-password"
                     disabled={submitting}

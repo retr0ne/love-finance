@@ -190,7 +190,6 @@ export function PocketFormModal({
               id="pocket-name"
               type="text"
               maxLength={60}
-              placeholder="Ej. Fondo de emergencias, Viaje..."
               value={name}
               onChange={(e) => {
                 setName(e.target.value);
@@ -222,7 +221,6 @@ export function PocketFormModal({
               inputMode="numeric"
               min="1"
               step="1"
-              placeholder="Ej. 1000000"
               value={targetAmount}
               onChange={(e) => {
                 setTargetAmount(e.target.value);
@@ -493,7 +491,6 @@ export function PocketAdjustModal({
               inputMode="numeric"
               min="1"
               step="1"
-              placeholder="Ej. 100000"
               value={amount}
               onChange={(e) => {
                 setAmount(e.target.value);

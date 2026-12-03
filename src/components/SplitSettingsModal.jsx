@@ -224,7 +224,6 @@ export default function SplitSettingsModal({
                   inputMode="numeric"
                   min="0"
                   step="1"
-                  placeholder="Ej. 3600000"
                   value={dylanIncome}
                   onChange={(e) => {
                     setDylanIncome(e.target.value);
@@ -255,7 +254,6 @@ export default function SplitSettingsModal({
                   inputMode="numeric"
                   min="0"
                   step="1"
-                  placeholder="Ej. 2400000"
                   value={annyIncome}
                   onChange={(e) => {
                     setAnnyIncome(e.target.value);

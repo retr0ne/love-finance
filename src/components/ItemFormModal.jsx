@@ -161,7 +161,6 @@ export default function ItemFormModal({
               id="item-name"
               type="text"
               maxLength={120}
-              placeholder="Ej. Aspiradora inalámbrica"
               value={name}
               onChange={(e) => {
                 setName(e.target.value);
@@ -215,7 +214,6 @@ export default function ItemFormModal({
               inputMode="numeric"
               min="0"
               step="1"
-              placeholder="Ej. 350000"
               value={budget}
               onChange={(e) => {
                 setBudget(e.target.value);
